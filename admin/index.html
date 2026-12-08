@@ -333,6 +333,39 @@
   .banner { animation: none; }
   .banner .ico { box-shadow: 0 4px 12px rgba(0, 0, 0, .12); }
 
+  /* ═════ 🖥 Kompyuter (2026-12-05, foydalanuvchi: «mini ilova kamlik qilyapti, hamma narsani ko'ra olishim kerak») ═════
+     Keng ekranda: chapda menyu, kontent keng, kartochkalar ikki ustunda, oyna o'ngdan chiqadi */
+  .cols { display: block; }
+  .top .logout { margin-left: 8px; border: 0; background: var(--card); color: var(--hint); height: 40px; padding: 0 12px; border-radius: 12px; display: none; align-items: center; gap: 6px; box-shadow: var(--shadow); font-weight: 600; font-size: 13.5px; }
+  .web .top .logout { display: inline-flex; }
+  .top .refresh { margin-left: auto; }
+  @media (max-width: 600px) { .top .logout { padding: 0 11px; font-size: 0; gap: 0; } }
+  @media (min-width: 1024px) {
+    :root { --side: 236px; }
+    main { max-width: 1240px; margin: 0 0 0 var(--side); padding: 0 32px 48px; }
+    .top { margin: 0 -32px; padding: 18px 32px 14px; }
+    nav.tabbar { top: 0; bottom: 0; right: auto; width: var(--side); flex-direction: column; justify-content: flex-start; gap: 4px; padding: 86px 12px 16px; border-top: 0; border-right: 1px solid var(--line); background: var(--card); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    nav.tabbar::before { content: 'Material Hisobot'; position: absolute; top: 30px; left: 24px; font-weight: 780; font-size: 16px; letter-spacing: -.01em; color: var(--text); }
+    nav.tabbar button { flex: 0 0 auto; height: 44px; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 0 10px; font-size: 14.5px; border-radius: 12px; color: var(--text); }
+    nav.tabbar button .ti { width: 30px; height: 30px; border-radius: 9px; }
+    nav.tabbar button svg { width: 20px; height: 20px; }
+    nav.tabbar button.on { background: var(--soft); color: var(--accent); }
+    nav.tabbar button.on .ti { background: transparent; }
+    nav.tabbar button em { position: static; margin-left: auto; }
+    @media (hover: hover) { nav.tabbar button:hover { background: color-mix(in srgb, var(--hint) 9%, transparent); } }
+    .page-title { font-size: 28px; margin: 12px 2px 16px; }
+    .kpis { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .quick { gap: 14px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+    .stats { grid-template-columns: repeat(4, 1fr); }
+    .sheet { left: auto; right: 0; top: 0; bottom: 0; width: min(820px, 64vw); max-width: none; max-height: none; height: 100vh; margin: 0; border-radius: 22px 0 0 22px; padding: 20px 26px 32px; transform: translateX(105%); box-shadow: -12px 0 48px rgba(0, 0, 0, .18); }
+    .sheet.open { transform: none; }
+    .sheet .grip { display: none; }
+    .pending { bottom: 24px; left: calc(50% + var(--side) / 2); }
+    .row { padding-top: 12px; padding-bottom: 12px; }
+    .nologin main { margin: 0 auto; max-width: 760px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
@@ -344,6 +377,7 @@
     <div class="logo"><svg viewBox="0 0 24 24" class="i"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
     <div style="min-width:0"><h1>Boshqaruv paneli</h1><p><span class="livedot"></span><span id="sub">Material Hisobot</span></p></div>
     <button class="refresh" id="refresh" aria-label="Yangilash"><svg viewBox="0 0 24 24" class="i"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg></button>
+    <button class="logout" data-logout="1" aria-label="Chiqish"><svg viewBox="0 0 24 24" class="i"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Chiqish</button>
   </header>
   <div id="view"><div class="skel skhero"></div><div class="kpis"><div class="skel skkpi"></div><div class="skel skkpi"></div><div class="skel skkpi"></div><div class="skel skkpi"></div></div><div class="card"><div class="skrow"><div class="skel c"></div><div class="lines"><div class="skel" style="width:70%"></div><div class="skel" style="width:45%"></div></div></div><div class="skrow"><div class="skel c"></div><div class="lines"><div class="skel" style="width:60%"></div><div class="skel" style="width:35%"></div></div></div></div></div>
 </main>
@@ -357,7 +391,7 @@
 <script>
 (function () {
   'use strict';
-  var S = {"v":2,"live":false,"roles":{"owner":"👑 Super admin","user":"👤 Buxgalter","client":"🏢 Firma egasi"},"sections":{"ombor":"🏭 Ombor","tovar":"📦 Tovar kartochkasi","minus":"❓ Minus va 🧮 kalkulyatsiya","hujjat":"🧾 Hujjatlar","audit":"🛎 Tekshirish","sozlama":"⚙️ Sozlamalar"},"toggles":{"search":["Tovar qidirish","ombor"],"tekshir":["Minusni tekshirish","ombor"],"manfiyxls":["Manfiy","ombor"],"hammaxls":["Hamma tovar (Excel)","ombor"],"kalk":["Kalkulyatsiya / akt","ombor"],"kassa":["Kassa savdosi","ombor"],"marks":["Markirovka","ombor"],"kirimsiz":["Kirimsiz tovarlar","ombor"],"tarixin":["Qayerdan kelgan","tovar"],"tarixout":["Qayerga ketgan","tovar"],"tarixall":["Tovar tarixi","tovar"],"loadold":["Eski yil hujjatlarini yuklash","tovar"],"fixall":["Hammasini to‘g‘rilash","minus"],"negxls":["Tekshirilmaganlar (Excel)","minus"],"kalkxls":["Kalkulyatsiya fayli (Excel)","minus"],"aktxls":["Akt spisaniya (Excel)","minus"],"shartnoma":["Shartnomalar","hujjat"],"filtr":["Kontragent, tur, davr","hujjat"],"docpdf":["Hujjat PDF","hujjat"],"docxls":["Hujjat Excel","hujjat"],"alerts":["Hamma signallar","audit"],"events":["Oxirgi amallar","audit"],"realtime":["Real vaqt va xabarlar","sozlama"],"merge":["Tovar birlashtirish","sozlama"],"manualxls":["Amallar (Excel)","sozlama"],"docsfolder":["Hujjatlar papkasi","sozlama"],"qoldiq":["Boshlang‘ich qoldiq","sozlama"]},"profiles":{"savdo":"Savdo","ishlab_chiqarish":"Ishlab chiqarish","qurilish":"Qurilish","xizmat":"Xizmat ko‘rsatish","dorixona":"Dorixona","ovqatlanish":"Umumiy ovqatlanish"},"poll":[0,2,5,10,15,30],"interval":[0,1,3,6,12,24],"digest":[null,"08:00","09:00","12:00","18:00","20:00"],"msgMax":3500};
+  var S = {"v":2,"live":false,"roles":{"owner":"👑 Super admin","user":"👤 Buxgalter","client":"🏢 Firma egasi"},"sections":{"ombor":"🏭 Ombor","tovar":"📦 Tovar kartochkasi","minus":"❓ Minus va 🧮 kalkulyatsiya","hujjat":"🧾 Hujjatlar","audit":"🛎 Tekshirish","sozlama":"⚙️ Sozlamalar"},"toggles":{"search":["Tovar qidirish","ombor"],"tekshir":["Minusni tekshirish","ombor"],"manfiyxls":["Manfiy","ombor"],"hammaxls":["Hamma tovar (Excel)","ombor"],"kalk":["Kalkulyatsiya / akt","ombor"],"kassa":["Kassa savdosi","ombor"],"marks":["Markirovka","ombor"],"kirimsiz":["Kirimsiz tovarlar","ombor"],"tarixin":["Qayerdan kelgan","tovar"],"tarixout":["Qayerga ketgan","tovar"],"tarixall":["Tovar tarixi","tovar"],"loadold":["Eski yil hujjatlarini yuklash","tovar"],"fixall":["Hammasini to‘g‘rilash","minus"],"negxls":["Tekshirilmaganlar (Excel)","minus"],"kalkxls":["Kalkulyatsiya fayli (Excel)","minus"],"aktxls":["Akt spisaniya (Excel)","minus"],"shartnoma":["Shartnomalar","hujjat"],"filtr":["Kontragent, tur, davr","hujjat"],"docpdf":["Hujjat PDF","hujjat"],"docxls":["Hujjat Excel","hujjat"],"alerts":["Hamma signallar","audit"],"events":["Oxirgi amallar","audit"],"realtime":["Real vaqt va xabarlar","sozlama"],"merge":["Tovar birlashtirish","sozlama"],"manualxls":["Amallar (Excel)","sozlama"],"docsfolder":["Hujjatlar papkasi","sozlama"],"qoldiq":["Boshlang‘ich qoldiq","sozlama"]},"profiles":{"savdo":"Savdo","ishlab_chiqarish":"Ishlab chiqarish","qurilish":"Qurilish","xizmat":"Xizmat ko‘rsatish","dorixona":"Dorixona","ovqatlanish":"Umumiy ovqatlanish"},"poll":[0,2,5,10,15,30],"interval":[0,1,3,6,12,24],"digest":[null,"08:00","09:00","12:00","18:00","20:00"],"msgMax":3500,"tenantDays":[3,7,14,30]};
   var tg = window.Telegram && window.Telegram.WebApp;
   var inTg = Boolean(tg && tg.platform && tg.platform !== 'unknown');
   var D = null;          // bot yuborgan holat surati
@@ -403,6 +437,9 @@
     wave: '<path d="M18 11V6a2 2 0 0 0-4 0v1M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
     database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
     doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+    briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
   };
   function ic(name, cls) { return '<svg viewBox="0 0 24 24" class="i' + (cls ? ' ' + cls : '') + '">' + (P[name] || '') + '</svg>'; }
 
@@ -432,30 +469,61 @@
   function closes() { return S.live ? '' : ' Panel yopiladi, natija chatga keladi.'; }
   function confirmBox(text, fn) { if (inTg && tg.showConfirm) tg.showConfirm(text, function (ok) { if (ok) fn(); }); else if (window.confirm(text)) fn(); }
   function openLink(url) { if (!url) return; if (inTg && tg.openLink) tg.openLink(url); else window.open(url, '_blank'); }
-  function firm(tin) { return (D.firms || []).find(function (x) { return x.t === tin; }); }
+  // Asosiy va 🏢 mijozlar firmalari (`tf`, `tn` — mijoz raqami)
+  function firm(tin) { return (D.firms || []).find(function (x) { return x.t === tin; }) || (D.tf || []).find(function (x) { return x.t === tin; }); }
   function firmName(tin) { var f = firm(tin); return f ? f.n || f.t : tin; }
   function roleLabel(r) { return { owner: 'Super admin', user: 'Buxgalter', client: 'Firma egasi' }[r] || r; }
   function roleIcon(r) { return { owner: '👑', user: '👤', client: '🏢' }[r] || '•'; }
   function userName(u) { return u.n || 'ID ' + u.id; }
   function scopeText(u) {
     if (u.r === 'owner') return 'hamma narsaga';
+    if (u.tn && u.r !== 'client') return '🏢 ' + tnName(u.tn);
     if (u.r === 'client') return firmName(u.ft);
     if (!u.fs) return 'hamma tashkilot';
     if (!u.fs.length) return 'tashkilot yo‘q';
     return u.fs.length === 1 ? firmName(u.fs[0]) : u.fs.length + ' ta tashkilot';
   }
-  function seesFirm(u, tin) { return u.r === 'owner' || (u.r === 'client' ? u.ft === tin : !u.fs || u.fs.indexOf(tin) >= 0); }
+  // Mijozning odami faqat o'z mijozi firmalarini ko'radi (`tn`), asosiy tenant odami — faqat asosiy firmalarni
+  function seesFirm(u, tin) {
+    if (u.r === 'owner') return true;
+    var f = firm(tin);
+    if ((u.tn || null) !== ((f && f.tn) || null)) return false;
+    return u.r === 'client' ? u.ft === tin : !u.fs || u.fs.indexOf(tin) >= 0;
+  }
   function plural(n, w) { return n + ' ta ' + w; }
 
   // ───────── holat suratini o'qish ─────────
   function b64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var bin = atob(s); var out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
-  // Jonli rejim: botning o'z serveri. Kirish — Telegram imzosi (initData), har so'rovda
+  // Jonli rejim: botning o'z serveri. Kirish — Telegram imzosi (initData), har so'rovda.
+  // 🖥 Brauzerda (Telegram'siz) — botdan olingan bir martalik havola bilan ochilgan sessiya (cookie)
+  var web = false;
   function api(method, path, body) {
     var init = (tg && tg.initData) || '';
-    if (!init) return Promise.reject(new Error('noinit'));
-    return fetch(path, { method: method, headers: { 'Authorization': 'tma ' + init, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined })
+    var headers = { 'Content-Type': 'application/json' };
+    if (init) headers['Authorization'] = 'tma ' + init;
+    else if (S.live) { headers['X-MH-Web'] = '1'; web = true; }
+    else return Promise.reject(new Error('noinit'));
+    return fetch(path, { method: method, headers: headers, credentials: 'same-origin', body: body ? JSON.stringify(body) : undefined })
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Server javob bermadi' }; }); })
-      .then(function (j) { if (!j.ok) throw new Error(j.error || 'Xato'); return j; });
+      .then(function (j) { if (!j.ok) { var e = new Error(j.error || 'Xato'); if (j.login) e.login = true; throw e; } return j; });
+  }
+  // 🖥 Sessiya yo'q yoki tugagan — kirish yo'li
+  function needLogin() {
+    closeSheet();
+    $('tabbar').style.display = 'none';
+    document.documentElement.classList.remove('web');
+    document.documentElement.classList.add('nologin');
+    $('view').innerHTML = '<div class="fatal"><div class="card">' + ic('lock') + '<h2 style="justify-content:center;margin:12px 0 6px;text-transform:none;letter-spacing:0;font-size:18px;color:var(--text)">Kompyuterda kirish</h2>' +
+      '<p>Telegram’da botga <b>/panel</b> yozing (yoki /start → «🖥 Kompyuterda ochish») — kirish havolasi keladi. Havola 10 daqiqa va faqat bir marta ishlaydi.</p>' +
+      '<div class="btns" style="justify-content:center"><a class="btn primary" style="flex:0 0 auto;text-decoration:none" href="/login">' + ic('key') + 'Login va parol bilan kirish</a></div>' +
+      '<p class="hint" style="margin:10px 0 0">Brauzer 7 kun eslab qoladi; 24 soat ochilmasa — qayta kirish kerak.</p></div></div>';
+  }
+  function logout(all) {
+    return api('POST', '/api/logout', all ? { all: true } : {}).then(function (j) {
+      if (web) return needLogin();
+      haptic('ok'); toast(j.closed ? j.closed + ' ta kompyuterdan chiqildi' : 'Kompyuterda ochiq panel yo‘q edi');
+      refreshLive(true);
+    }).catch(function (e) { if (e.login) return needLogin(); toast('❗ ' + e.message); });
   }
   function load() {
     if (S.live) return api('GET', '/api/state').then(function (j) { return j.state; });
@@ -529,7 +597,7 @@
   var reopen = null; // ochiq oyna — yangi ma'lumot bilan qayta chiziladi
   function setData(data) {
     D = data;
-    D.set = D.set || {}; D.off = D.off || []; D.firms = D.firms || []; D.users = D.users || []; D.guests = D.guests || []; D.inv = D.inv || []; D.log = D.log || [];
+    D.set = D.set || {}; D.off = D.off || []; D.firms = D.firms || []; D.tf = D.tf || []; D.ws = D.ws || []; D.users = D.users || []; D.guests = D.guests || []; D.inv = D.inv || []; D.log = D.log || [];
     $('sub').textContent = S.live ? 'Jonli · ' + dt(D.at).slice(-5) + ' da yangilandi' : (D.bot && D.bot.u ? '@' + D.bot.u + ' · ' : '') + dt(D.at) + ' holatiga';
   }
   function run(actions) {
@@ -543,7 +611,7 @@
       if (j.failed && j.failed.length) { haptic('err'); return toast('❗ ' + j.failed[0]); }
       haptic('ok');
       toast(j.syncing ? 'Yangilash boshlandi — natija chatga keladi' : '✓ ' + (j.done[0] || 'Bajarildi') + (j.done.length > 1 ? ' (+' + (j.done.length - 1) + ')' : ''));
-    }).catch(function (e) { haptic('err'); toast('❗ ' + e.message); })
+    }).catch(function (e) { if (e.login) return needLogin(); haptic('err'); toast('❗ ' + e.message); })
       .then(function () { $('busy').classList.remove('on'); });
   }
   function refreshLive(quiet) {
@@ -553,7 +621,7 @@
       setData(data); render();
       if (reopen && $('sheet').classList.contains('open')) reopen();
       if (!quiet) toast('Yangilandi');
-    }).catch(function (e) { if (!quiet) toast('❗ ' + e.message); })
+    }).catch(function (e) { if (e.login) return needLogin(); if (!quiet) toast('❗ ' + e.message); })
       .then(function () { $('refresh').classList.remove('spin'); });
   }
   function inviteResult(list) {
@@ -580,11 +648,17 @@
 
   // ───────── bo'limlar ─────────
   var TABS = [['home', 'home', 'Asosiy'], ['firms', 'building', 'Tashkilotlar'], ['people', 'users', 'Odamlar'], ['msg', 'send', 'Xabarlar'], ['set', 'sliders', 'Sozlamalar']];
+  // 🖥 Keng ekranda «Mijozlar» — alohida bo'lim (telefonda: Odamlar → Mijozlar)
+  var wideMq = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+  function wide() { return Boolean(wideMq && wideMq.matches); }
+  function tabs() { var t = TABS.slice(); if (D && D.tn && wide()) t.splice(2, 0, ['tenants', 'briefcase', 'Mijozlar']); return t; }
+  function tnAttention() { return ((D.tn && D.tn.list) || []).filter(function (t) { return (t.lw && t.lw.length) || t.st === 'expired' || (tnLeft(t) != null && tnLeft(t) <= 3 && t.st !== 'frozen'); }); }
   function renderNav() {
     var bad = badFirms().length;
     var leads = (D.guests || []).filter(function (g) { return Date.now() - new Date(g.fs).getTime() < 3 * 86400e3; }).length;
-    $('tabbar').innerHTML = TABS.map(function (t) {
-      var badge = t[0] === 'firms' && bad ? bad : t[0] === 'people' && leads ? leads : 0;
+    var tna = tnAttention().length;
+    $('tabbar').innerHTML = tabs().map(function (t) {
+      var badge = t[0] === 'firms' && bad ? bad : t[0] === 'people' && leads ? leads : t[0] === 'tenants' && tna ? tna : 0;
       return '<button data-tab="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '"><span class="ti">' + ic(t[1]) + '</span>' + t[2] + (badge ? '<em>' + badge + '</em>' : '') + '</button>';
     }).join('');
   }
@@ -592,7 +666,8 @@
     renderNav();
     var v = $('view');
     v.classList.remove('anim');
-    v.innerHTML = { home: viewHome, firms: viewFirms, people: viewPeople, msg: viewMsg, set: viewSet }[tab]();
+    if (tab === 'tenants' && !tabs().some(function (t) { return t[0] === 'tenants'; })) { tab = 'people'; ui.peopleView = 'tenants'; renderNav(); }
+    v.innerHTML = { home: viewHome, firms: viewFirms, tenants: viewTenantsPage, people: viewPeople, msg: viewMsg, set: viewSet }[tab]();
     if (animate) { void v.offsetWidth; v.classList.add('anim'); countUp(v); }
   }
   function go(t) { tab = t; haptic(); render(true); window.scrollTo(0, 0); }
@@ -645,6 +720,15 @@
       quick('send', 'c-violet', 'Xabar yuborish', 'gomsg') +
       quick('userplus', 'c-green', 'Taklif havolasi', 'invite') + '</div>';
 
+    // 🏢 Mijozlar — qisqa holat va diqqat talab qiladiganlari (yangilanmayotgan, muddati tugayotgan)
+    if (D.tn && (D.tn.list || []).length) {
+      var tl = D.tn.list, cnt = function (st) { return tl.filter(function (t) { return t.st === st; }).length; };
+      var att = tnAttention();
+      h += '<div class="card"><h2>' + ic('briefcase') + 'Mijozlar · ' + tl.length + '<button class="more" data-tnall="1">Hammasi</button></h2><div class="stats">' +
+        [['paid', 'Pullik'], ['trial', 'Sinovda'], ['expired', 'Muddati tugagan'], ['frozen', 'Muzlatilgan']].map(function (x) { return '<div><b>' + cnt(x[0]) + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>' +
+        (att.length ? '<div class="list" style="margin-top:8px">' + att.slice(0, 6).map(tnRow).join('') + '</div>' : '') + '</div>';
+    }
+    h += '<div class="cols">';
     if (active.length) {
       var max = Math.max.apply(null, active.map(function (f) { return Number(f.s) || 0; }).concat([1]));
       h += '<div class="card"><h2>' + ic('box') + 'Ombor qiymati<button class="more" data-tab="firms">Hammasi</button></h2><div class="bars">' +
@@ -661,6 +745,7 @@
         '<div class="spark">' + gd.map(function (n, i) { return '<i class="' + (n ? '' : 'zero') + '" style="--i:' + i + ';height:' + Math.max(4, Math.round((n / gmax) * 100)) + '%" title="' + n + '"></i>'; }).join('') + '</div>' +
         '<div class="spark-x"><span>14 kun oldin</span><span>bugun</span></div></div>';
     }
+    h += '</div>';
 
     var log = (D.log || []).slice(0, 5);
     h += '<div class="card"><h2>' + ic('clock') + 'So‘nggi amallar' + (log.length ? '<button class="more" data-journal="1">Jurnal</button>' : '') + '</h2>';
@@ -675,19 +760,22 @@
 
   // ═════════ TASHKILOTLAR ═════════
   function viewFirms() {
-    var firms = (D.firms || []).slice();
+    var firms = (D.firms || []).slice(), tfirms = (D.tf || []).slice();
     var h = '<div class="page-title">Tashkilotlar</div>';
-    if (!firms.length) return h + '<div class="card empty">' + ic('building') + '<div>Hali tashkilot ulanmagan.<br>Botda: Bosh sahifa → Sozlamalar → Tashkilot qo‘shish</div></div>';
-    var counts = { all: firms.length, bad: firms.filter(function (f) { return !f.fz && stateOf(f)[0] !== 'ok'; }).length, frozen: firms.filter(function (f) { return f.fz; }).length };
-    h += '<div class="seg">' + [['all', 'Hammasi'], ['bad', 'Diqqat'], ['frozen', 'Muzlatilgan']].map(function (x) {
+    if (!firms.length && !tfirms.length) return h + '<div class="card empty">' + ic('building') + '<div>Hali tashkilot ulanmagan.<br>Botda: Bosh sahifa → Sozlamalar → Tashkilot qo‘shish</div></div>';
+    // 🏢 «Mijozlarniki» — o'z firmasini ulagan mijozlarning firmalari (hujjat, ombor, kassa — xuddi o'zinikidek ochiladi)
+    var counts = { all: firms.length, bad: firms.filter(function (f) { return !f.fz && stateOf(f)[0] !== 'ok'; }).length, frozen: firms.filter(function (f) { return f.fz; }).length, tn: tfirms.length };
+    if (ui.firmFilter === 'tn' && !tfirms.length) ui.firmFilter = 'all';
+    h += '<div class="seg">' + [['all', 'O‘zimniki'], ['bad', 'Diqqat'], ['frozen', 'Muzlatilgan']].concat(tfirms.length ? [['tn', 'Mijozlarniki']] : []).map(function (x) {
       return '<button data-ff="' + x[0] + '" class="' + (ui.firmFilter === x[0] ? 'on' : '') + '">' + x[1] + ' · ' + counts[x[0]] + '</button>';
     }).join('') + '</div>';
-    if (firms.length > 5) h += '<div class="search">' + ic('search') + '<input type="search" id="firmq" placeholder="Nomi yoki INN" value="' + esc(ui.firmQ) + '"></div>';
+    var pool = ui.firmFilter === 'tn' ? tfirms : firms;
+    if (pool.length > 5) h += '<div class="search">' + ic('search') + '<input type="search" id="firmq" placeholder="Nomi yoki INN" value="' + esc(ui.firmQ) + '"></div>';
     var q = ui.firmQ.toLowerCase();
-    var list = firms.filter(function (f) {
+    var list = pool.filter(function (f) {
       if (ui.firmFilter === 'bad' && (f.fz || stateOf(f)[0] === 'ok')) return false;
       if (ui.firmFilter === 'frozen' && !f.fz) return false;
-      return !q || String(f.n).toLowerCase().indexOf(q) >= 0 || String(f.t).indexOf(q) >= 0;
+      return !q || String(f.n).toLowerCase().indexOf(q) >= 0 || String(f.t).indexOf(q) >= 0 || (f.tn && tnName(f.tn).toLowerCase().indexOf(q) >= 0);
     });
     h += '<div class="card"><div class="list">';
     if (!list.length) h += '<div class="empty">Bu ro‘yxatda tashkilot yo‘q</div>';
@@ -695,11 +783,11 @@
       var st = stateOf(f);
       var pend = queued('freeze:' + f.t);
       h += '<button class="row" data-firm="' + f.t + '"><div class="sq ' + (f.fz ? 'c-gray' : 'c-blue') + '">' + initial(f.n) + '</div><div class="grow"><div class="t1">' + esc(f.n) + '</div>' +
-        '<div class="t2">' + short(f.s) + ' so‘m · ' + (f.ls ? ago(f.ls) : 'yangilanmagan') + '</div></div>' +
+        '<div class="t2">' + (f.tn ? '🏢 ' + esc(tnName(f.tn)) + ' · ' : '') + short(f.s) + ' so‘m · ' + (f.ls ? ago(f.ls) : 'yangilanmagan') + '</div></div>' +
         (pend ? '<span class="pill p-warn">o‘zgaradi</span>' : '<span class="pill p-' + (st[0] === 'bad' ? 'bad' : st[0]) + '">' + st[1] + '</span>') + ic('chev', 'chev') + '</button>';
     });
     h += '</div></div>';
-    h += '<p class="hint">Tashkilot qo‘shish va o‘chirish — botning o‘zida: Bosh sahifa → Sozlamalar.</p>';
+    h += '<p class="hint">' + (ui.firmFilter === 'tn' ? 'Mijozlarning firmalari — ular o‘zi ulagan. Mijozning o‘zini boshqarish (tarif, muddat, to‘xtatish, o‘chirish) — Mijozlar bo‘limida.' : 'Tashkilot qo‘shish va o‘chirish — botning o‘zida: Bosh sahifa → Sozlamalar.') + '</p>';
     return h;
   }
   // Tashkilot tafsiloti (jonli rejim): so'ralganda serverdan, 60 soniya keshda
@@ -751,7 +839,7 @@
     var st = stateOf(f), iss = issuesOf(f);
     var fz = queued('freeze:' + tin) ? queued('freeze:' + tin).a[2] : f.fz;
     var people = (D.users || []).filter(function (u) { return seesFirm(u, tin); });
-    var h = '<div class="card"><div class="stats">' +
+    var h = (f.tn ? '<button class="banner warn" style="width:100%;border:0;text-align:left" data-tenant="' + esc(f.tn) + '"><div class="ico">' + ic('briefcase') + '</div><div><b>Mijoz: ' + esc(tnName(f.tn)) + ' (#' + esc(f.tn) + ')</b><span>O‘zi ulagan firma. Tarif, muddat, to‘xtatish va o‘chirish — mijoz kartochkasida ›</span></div></button>' : '') + '<div class="card"><div class="stats">' +
       '<div><b>' + money(f.s) + '</b><span>Ombor qiymati, so‘m</span></div>' +
       '<div><b style="color:' + (f.ng ? 'var(--danger)' : 'inherit') + '">' + (f.ng || 0) + '</b><span>Manfiy qoldiq</span></div>' +
       '<div><b>' + (f.un || 0) + '</b><span>Tekshirilmagan minus</span></div>' +
@@ -797,12 +885,13 @@
   function docRows(fd) {
     var list = (fd.docs || []).filter(docMatch);
     if (!list.length) return '<div class="empty">' + ic('doc') + '<div>Hujjat topilmadi</div></div>';
-    return '<div class="list">' + list.slice(0, 120).map(function (d) {
+    var lim = wide() ? 500 : 120;
+    return '<div class="list">' + list.slice(0, lim).map(function (d) {
       var s = docState(d.st);
       return '<button class="row" data-doc="' + esc(d.i) + '"><div class="sq ' + (d.k === 'in' ? 'c-green' : 'c-violet') + '">' + ic(d.k === 'in' ? 'box' : 'send') + '</div><div class="grow">' +
         '<div class="t1">' + esc(d.p || 'Kontragent ko‘rsatilmagan') + '</div><div class="t2">№ ' + esc(d.no || '—') + ' · ' + day(d.d) + (d.ty === 'Hisob-faktura' ? '' : ' · ' + esc(d.ty)) + '</div></div>' +
         '<div style="text-align:right;flex:0 0 auto"><div style="font-weight:650;font-variant-numeric:tabular-nums">' + short(d.s) + '</div><span class="pill p-' + s[0] + '">' + s[1] + '</span></div></button>';
-    }).join('') + '</div>' + (list.length > 120 ? '<div class="count">Ko‘rsatildi 120 / ' + list.length + ' — qidiruvni aniqlashtiring</div>' : '');
+    }).join('') + '</div>' + (list.length > lim ? '<div class="count">Ko‘rsatildi ' + lim + ' / ' + list.length + ' — qidiruvni aniqlashtiring</div>' : '');
   }
   function firmDocs(f, fd) {
     var docs = fd.docs || [];
@@ -987,6 +1076,20 @@
   function tnState(t) { var x = TN_ST[t.st] || [t.st, 'p-gray']; return '<span class="pill ' + x[1] + '">' + esc(x[0]) + '</span>'; }
   function tnEnds(t) { return t.st === 'trial' ? t.te : t.st === 'paid' ? t.pu : t.st === 'expired' ? t.da : null; }
   function tnName(id) { var t = ((D.tn && D.tn.list) || []).find(function (x) { return String(x.id) === String(id); }); return t ? t.n || '#' + t.id : '#' + id; }
+  function tnLeft(t) { var e = tnEnds(t); if (!e || t.st === 'expired') return null; return Math.ceil((new Date(e).getTime() - Date.now()) / 86400e3); }
+  function tnRow(t) {
+    var ends = tnEnds(t), left = tnLeft(t);
+    var why = t.lw && t.lw.length ? '🔐 ' + t.lw.map(function (x) { return x[1] + ' kun'; }).join(', ') + ' yangilanmayapti · ' : '';
+    return '<button class="row" data-tenant="' + esc(t.id) + '"><div class="sq ' + (t.st === 'frozen' ? 'c-gray' : t.st === 'expired' ? 'c-orange' : 'c-green') + '">' + ic('building') + '</div><div class="grow"><div class="t1">' + esc(t.n || '#' + t.id) + ' <span style="color:var(--hint);font-weight:500">#' + esc(t.id) + '</span></div>' +
+      '<div class="t2">' + why + (t.mk ? t.mk + ' ' : '') + (t.f || []).length + ' firma · ' + (t.u || 0) + ' kishi' + (ends ? ' · ' + (t.st === 'expired' ? 'o‘chadi/muzlaydi ' : 'tugaydi ') + dt(ends, false) + (left != null && left <= 3 ? ' (' + Math.max(0, left) + ' kun)' : '') : '') + '</div></div>' + tnState(t) + ic('chev', 'chev') + '</button>';
+  }
+  // 🖥 Keng ekranda alohida bo'lim
+  function viewTenantsPage() {
+    var h = '<div class="page-title">Mijozlar</div>';
+    var q = String(ui.tnQ || '').toLowerCase();
+    h += '<div class="search">' + ic('search') + '<input type="search" id="tnq" placeholder="Nomi, INN yoki raqami" value="' + esc(ui.tnQ || '') + '"></div>';
+    return h + viewTenants(D.tn, function (t) { return !q || String(t.n || '').toLowerCase().indexOf(q) >= 0 || String(t.id) === q || (t.f || []).some(function (x) { return String(x).indexOf(q) >= 0; }); });
+  }
   function viewTenants(tn, match) {
     var h = '';
     var cl = tn.cl || [];
@@ -1010,16 +1113,22 @@
           '<div style="height:6px;border-radius:3px;background:var(--line);margin-top:4px"><div style="height:6px;border-radius:3px;background:var(--accent);width:' + w + '%"></div></div></div>';
       }).join('') + '</div>';
     }
-    var list = (tn.list || []).filter(match);
+    var all = (tn.list || []).filter(match);
+    var att = tnAttention().map(function (t) { return t.id; });
+    var F = [['all', 'Hammasi'], ['att', 'Diqqat'], ['paid', 'Pullik'], ['trial', 'Sinov'], ['expired', 'Muddati tugagan'], ['frozen', 'Muzlatilgan']];
+    var tf = ui.tnF || 'all';
+    var by = function (k) { return function (t) { return k === 'all' || (k === 'att' ? att.indexOf(t.id) >= 0 : t.st === k); }; };
+    h += '<div class="chips" style="margin-bottom:12px">' + F.map(function (x) {
+      var n = all.filter(by(x[0])).length;
+      return x[0] === 'all' || n ? '<button data-tnf="' + x[0] + '" class="' + (tf === x[0] ? 'on' : '') + '">' + x[1] + ' · ' + n + '</button>' : '';
+    }).join('') + '</div>';
+    var list = all.filter(by(tf));
     list.sort(function (a, b) { return (b.sc || 0) - (a.sc || 0); });
     h += '<div class="card"><div class="list">';
-    if (!list.length) h += '<div class="empty">' + ic('building') + '<div>Hozircha mijoz yo‘q</div></div>';
-    list.forEach(function (t) {
-      var ends = tnEnds(t);
-      h += '<button class="row" data-tenant="' + esc(t.id) + '"><div class="sq c-green">' + ic('building') + '</div><div class="grow"><div class="t1">' + esc(t.n || '#' + t.id) + '</div>' +
-        '<div class="t2">' + (t.mk ? t.mk + ' ' : '') + (t.f || []).length + ' firma · ' + (t.u || 0) + ' kishi' + (ends ? ' · ' + (t.st === 'expired' ? 'o‘chadi ' : 'tugaydi ') + dt(ends, false) : '') + '</div></div>' + tnState(t) + ic('chev', 'chev') + '</button>';
-    });
+    if (!list.length) h += '<div class="empty">' + ic('building') + '<div>Bu ro‘yxatda mijoz yo‘q</div></div>';
+    h += list.map(tnRow).join('');
     h += '</div></div>';
+    h += '<p class="hint">Mijoz ustiga bosing: tarif va to‘lov, muddat qo‘shish, to‘xtatish yoki o‘chirish, firmalari (hujjatlar, ombor, kassa) va faollik.</p>';
     return h;
   }
   // ═════════ 👁 FAOLLIK ═════════
@@ -1056,7 +1165,6 @@
     h += '<div class="card">' + kv('Holati', tnState(t)) + kv('Tarif', esc(t.pl === 'trial' ? 'Sinov' : ((TN_PLANS.find(function (p) { return p[0] === t.pl; }) || [0, t.pl || '—'])[1]))) + kv('Ulangan', dt(t.ca, false)) +
       (t.te ? kv('Sinov tugashi', dt(t.te)) : '') + (t.pu ? kv('To‘langan muddat', dt(t.pu, false) + ' gacha') : '') +
       (t.st === 'expired' && t.da ? kv('Muzlatiladi', dt(t.da)) : '') + (t.fz ? kv('Muzlatilgan', dt(t.fz)) : '') +
-      kv('Firmalar', (t.f || []).length ? (t.f || []).map(function (x) { return '<code>' + esc(x) + '</code>'; }).join(', ') : '—') +
       kv('Odamlar', (t.u || 0) + ' kishi') +
       (t.lw ? kv('🔐 Yangilanmayapti', t.lw.map(function (x) { return '<code>' + esc(x[0]) + '</code> — ' + x[1] + ' kundan beri'; }).join(', ') + ' · Didox paroli qayta yozilishi kerak') : '') +
       kv('Didox · bugun', (t.dx || 0) + (t.dl != null ? ' / ' + money(t.dl) : ' · cheklovsiz')) +
@@ -1064,10 +1172,46 @@
     h += '<div class="card"><h2>💳 To‘lov qabul qilindi</h2><div class="btns" style="margin-top:0">' + TN_PLANS.map(function (p) {
       return '<button class="btn' + (t.pl === p[0] && t.st === 'paid' ? ' on' : '') + '" data-pay="' + esc(t.id) + '" data-plan="' + p[0] + '">' + esc(p[1]) + '</button>';
     }).join('') + '</div><p class="hint" style="margin:10px 0 0">Tarif 30 kunga yoqiladi; oldindan to‘lansa — qolgan kunlar ustiga. Muzlatilgan mijozning Didox paroli o‘chgan — qayta ulash kerak bo‘ladi.</p></div>';
+    // 🏢 Firmalari — bosilsa: hujjatlar, ombor, minus, kassa, voqealar (o'zinikidek)
+    var tfs = (t.f || []).map(function (x) { return firm(x) || { t: x, n: 'INN ' + x, tn: t.id, none: true }; });
+    h += '<div class="card"><h2>' + ic('building') + 'Firmalari · ' + tfs.length + '</h2>' + (tfs.length ? '<div class="list">' + tfs.map(function (f) {
+      var st = f.none ? ['gray', 'ma’lumot yo‘q'] : stateOf(f);
+      return '<button class="row"' + (f.none ? '' : ' data-firm="' + esc(f.t) + '"') + '><div class="sq ' + (f.fz ? 'c-gray' : 'c-blue') + '">' + initial(f.n) + '</div><div class="grow"><div class="t1">' + esc(f.n) + '</div><div class="t2">INN ' + esc(f.t) + (f.none ? '' : ' · ' + short(f.s) + ' so‘m · ' + (f.ls ? ago(f.ls) : 'yangilanmagan')) + '</div></div><span class="pill p-' + (st[0] === 'bad' ? 'bad' : st[0]) + '">' + st[1] + '</span>' + (f.none ? '' : ic('chev', 'chev')) + '</button>';
+    }).join('') + '</div>' : '<div class="hint" style="margin:0">Firma hali ulanmagan</div>') + '</div>';
+    // 📅 Muddat qo'shish (to'lovsiz) — muzlatilganda yo'q
+    if (t.st !== 'frozen' && t.st !== 'pending') {
+      h += '<div class="card"><h2>' + ic('calendar') + 'Muddat qo‘shish</h2><div class="chips">' + (S.tenantDays || [3, 7, 14, 30]).map(function (d) {
+        return '<button data-tdays="' + esc(t.id) + '" data-d="' + d + '">+' + d + ' kun</button>';
+      }).join('') + '</div><p class="hint" style="margin:10px 0 0">To‘lovsiz: kompensatsiya yoki to‘lov kechikkanda. ' + (t.st === 'paid' ? 'To‘langan muddatga qo‘shiladi.' : t.st === 'trial' ? 'Sinov muddatiga qo‘shiladi.' : 'Bugundan boshlab — mijoz qayta ishlaydi.') + ' Mijozga xabar boradi.</p></div>';
+    }
+    // ❄️ To'xtatish / ☀️ qayta ochish, 🗑 o'chirish
+    if (t.st !== 'pending') {
+      h += '<div class="card"><h2>' + ic('shield') + 'Mijozni boshqarish</h2><div class="btns" style="margin-top:0">' +
+        (t.st === 'frozen' ? '<button class="btn" data-tfreeze="' + esc(t.id) + '" data-on="0">' + ic('sun') + 'Qayta ochish</button>' : '<button class="btn" data-tfreeze="' + esc(t.id) + '" data-on="1">' + ic('snow') + 'To‘xtatish (muzlatish)</button>') +
+        '<button class="btn danger" data-tdel="' + esc(t.id) + '">' + ic('trash') + 'O‘chirish</button></div>' +
+        '<p class="hint" style="margin:10px 0 0">To‘xtatilgan mijoz ma’lumotini ko‘radi, lekin Didox’dan yangilanmaydi va fayl ololmaydi; Didox paroli saqlanadi — qayta ochilsa davom etadi. O‘chirish — firmalar bazasi, hisob va Didox paroli butunlay o‘chadi.</p></div>';
+    }
+    // 📣 Mijozning hamma odamiga xabar
+    if ((t.u || 0) > 0) h += '<div class="card"><h2>' + ic('chat') + 'Mijozga xabar · ' + (t.u || 0) + ' kishi</h2><textarea id="tmsg" maxlength="' + S.msgMax + '" placeholder="Masalan: Didox parolingiz ishlamayapti — botda ⚙️ → 🔒 Didox paroli orqali yangisini yozing."></textarea><div class="btns"><button class="btn primary" data-tmsg="' + esc(t.id) + '">' + ic('send') + 'Yuborish</button></div></div>';
     // 👁 Mijoz sifatida ko'rish — botda o'sha mijozning ekranlari (faqat ko'rish)
     h += '<div class="card"><h2>👁 Mijoz sifatida ko‘rish</h2><div class="btns" style="margin-top:0"><button class="btn primary" data-viewas="' + esc(t.id) + '">' + ic('eye') + 'Botda ochish</button></div>' +
       '<p class="hint" style="margin:10px 0 0">Bot sizga shu mijozning boti qanday bo‘lsa, shunday ko‘rinadi. Hech narsa o‘zgarmaydi, mijoz sezmaydi. Chiqish — botdagi «👁 Ko‘rish rejimidan chiqish».</p></div>';
     if (S.live) h += activityCard('tenant=' + encodeURIComponent(t.id), 'act-t-' + t.id, 'Faollik — kim nima qildi');
+    openSheet(h);
+  }
+
+  // 🗑 Mijozni o'chirish — raqamini qayta yozish bilan (tasodifiy bosishdan)
+  function tenantDelSheet(id) {
+    reopen = null;
+    var t = ((D.tn && D.tn.list) || []).find(function (x) { return String(x.id) === String(id); });
+    if (!t) return closeSheet();
+    var h = sheetHead('Mijozni o‘chirish', (t.n || '#' + t.id) + ' · #' + t.id, 'trash', 'c-red');
+    h += '<div class="card">' +
+      '<div class="issue"><span class="dot d-bad"></span>' + (t.f || []).length + ' ta firma bazasi, hujjatlar, hisob, sozlamalar va Didox paroli butunlay o‘chadi</div>' +
+      '<div class="issue"><span class="dot d-bad"></span>Mijozning ' + (t.u || 0) + ' ta odami botdan chiqariladi — ularga xabar boradi</div>' +
+      '<div class="issue"><span class="dot d-warn"></span>Qaytarib bo‘lmaydi (serverdagi zaxirada 14 kun qoladi). Vaqtincha kerak bo‘lsa — «To‘xtatish»</div></div>';
+    h += '<div class="card"><div class="field"><div class="lbl">Tasdiqlash uchun mijoz raqamini yozing: <b>' + esc(t.id) + '</b></div><input type="text" id="tdelin" data-want="' + esc(t.id) + '" inputmode="numeric" autocomplete="off" placeholder="' + esc(t.id) + '"></div>' +
+      '<div class="btns"><button class="btn danger" id="tdelgo" data-tdelgo="' + esc(t.id) + '" disabled>' + ic('trash') + 'Butunlay o‘chirish</button><button class="btn" data-tenant="' + esc(t.id) + '">Bekor qilish</button></div></div>';
     openSheet(h);
   }
 
@@ -1181,6 +1325,17 @@
     if (sys.gf) h += kv('Google Drive papka', '<a href="#" data-open="' + esc(sys.gf) + '">Ochish ›</a>');
     if (sys.dir) h += kv('Hujjatlar papkasi', '<span style="font-size:12.5px;font-weight:500">' + esc(sys.dir) + '</span>');
     h += '</div>';
+    // 🖥 Kompyuterda (brauzerda) ochish: ochiq kirishlar va chiqish
+    if (S.live) {
+      var ws = D.ws || [];
+      h += '<div class="sec-title">' + ic('monitor') + 'Kompyuterda ochish</div><div class="card">' +
+        '<div class="hint" style="margin:0 0 8px">Panel kompyuter brauzerida katta ekranda: botga <b>/panel</b> yozing — bir martalik kirish havolasi keladi (10 daqiqa). Har yangi kirish haqida bot sizga xabar beradi.</div>' +
+        (ws.length ? '<div class="list">' + ws.map(function (x) {
+          return '<div class="row flat"><div class="sq c-blue">' + ic('monitor') + '</div><div class="grow"><div class="t1">' + esc(x.b || 'Brauzer') + '</div><div class="t2">Kirgan ' + dt(x.at) + ' · oxirgi ' + ago(x.ls) + (x.ip ? ' · IP ' + esc(x.ip) : '') + '</div></div></div>';
+        }).join('') + '</div>' : kv('Ochiq kirishlar', 'yo‘q')) +
+        '<div class="btns">' + (web ? '' : '<button class="btn primary" data-weblink="1">' + ic('send') + 'Kirish havolasini chatga yuborish</button>') +
+        (ws.length ? '<button class="btn danger" data-logoutall="1">' + ic('ban') + 'Hamma kompyuterlardan chiqish</button>' : '') + '</div></div>';
+    }
     h += '<div class="sec-title">' + ic('star') + 'Sotuv</div><div class="card">' +
       '<div class="field"><div class="lbl">To‘lov rekvizitlari</div><div class="sub">Mijoz botda tarif tanlaganda ko‘radi: karta raqami, hisob raqami, bank, MFO. Bo‘sh bo‘lsa — «admin bog‘lanadi».</div>' +
       '<textarea id="paydetails" rows="4" maxlength="600" placeholder="Karta: 8600 …&#10;yoki: H/r 2020 8000 …, bank, MFO, STIR">' + esc(cur('payDetails') || '') + '</textarea><div class="btns"><button class="btn primary" id="paysave" data-paysave="1" disabled>' + ic('check') + 'Saqlangan</button></div></div></div>';
@@ -1264,7 +1419,7 @@
 
   // ───────── bosishlar ─────────
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-share],[data-copy],[data-tab],[data-quick],[data-firm],[data-sync],[data-freeze],[data-ff],[data-pv],[data-rf],[data-people],[data-user],[data-guest],[data-tenant],[data-actf],[data-actu],[data-viewas],[data-pay],[data-claim],[data-revoke],[data-unq],[data-submit],[data-clearq],[data-bc],[data-bcsend],[data-set],[data-paysave],[data-bksave],[data-urole],[data-uapply],[data-umsg],[data-block],[data-del],[data-irole],[data-icreate],[data-open],[data-close],[data-journal],[data-fsec],[data-doc],[data-ddir],[data-negf],[data-logf],[data-backfirm],[data-logsheet]');
+    var t = e.target.closest('[data-share],[data-copy],[data-tab],[data-quick],[data-firm],[data-sync],[data-freeze],[data-ff],[data-pv],[data-rf],[data-people],[data-user],[data-guest],[data-tenant],[data-actf],[data-actu],[data-viewas],[data-pay],[data-claim],[data-revoke],[data-unq],[data-submit],[data-clearq],[data-bc],[data-bcsend],[data-set],[data-paysave],[data-bksave],[data-urole],[data-uapply],[data-umsg],[data-block],[data-del],[data-irole],[data-icreate],[data-open],[data-close],[data-journal],[data-fsec],[data-doc],[data-ddir],[data-negf],[data-logf],[data-backfirm],[data-logsheet],[data-logout],[data-logoutall],[data-weblink],[data-tdays],[data-tfreeze],[data-tdel],[data-tdelgo],[data-tnf],[data-tnall],[data-tmsg]');
     if (!t) return;
     var a = function (n) { return t.getAttribute(n); };
     if (a('data-close')) return closeSheet();
@@ -1309,6 +1464,33 @@
     if (a('data-user')) return userSheet(a('data-user'));
     if (a('data-guest')) return guestSheet(a('data-guest'));
     if (a('data-tenant')) return tenantSheet(a('data-tenant'));
+    // 🏢 Mijozni boshqarish: muddat, to'xtatish, o'chirish; ro'yxat filtri
+    if (a('data-tnf')) { ui.tnF = a('data-tnf'); haptic(); return refresh(); }
+    if (a('data-tnall')) { if (wide()) return go('tenants'); ui.peopleView = 'tenants'; return go('people'); }
+    if (a('data-tdays')) {
+      var dt1 = a('data-tdays'), dd = Number(a('data-d'));
+      return confirmBox(tnName(dt1) + ': muddatga +' + dd + ' kun qo‘shilsinmi? (to‘lovsiz, mijozga xabar boradi)' + closes(), function () { submit([['tdays', Number(dt1), dd]]); });
+    }
+    if (a('data-tfreeze')) {
+      var ft1 = a('data-tfreeze'), fon = a('data-on') === '1';
+      return confirmBox(fon ? tnName(ft1) + ' to‘xtatilsinmi? Ma’lumot va Didox paroli saqlanadi, yangilanish to‘xtaydi. Mijozga xabar boradi.' + closes() : tnName(ft1) + ' qayta ochilsinmi? Mijozga xabar boradi.' + closes(), function () { submit([['tfreeze', Number(ft1), fon]]); });
+    }
+    if (a('data-tdel')) return tenantDelSheet(a('data-tdel'));
+    if (a('data-tmsg')) {
+      var tm1 = a('data-tmsg'), tmt = ($('tmsg') && $('tmsg').value.trim()) || '';
+      if (!tmt) { haptic('err'); return toast('Xabar matnini yozing'); }
+      return confirmBox(tnName(tm1) + ' odamlariga xabar yuborilsinmi?', function () { submit([['tmsg', Number(tm1), tmt]]); });
+    }
+    if (a('data-tdelgo')) {
+      var dl1 = a('data-tdelgo'), typed = ($('tdelin') && $('tdelin').value.trim()) || '';
+      if (typed !== String(dl1)) { haptic('err'); return toast('Mijoz raqamini to‘g‘ri yozing: ' + dl1); }
+      closeSheet();
+      return submit([['tdel', Number(dl1), typed]]);
+    }
+    // 🖥 Kompyuterda: chiqish, hamma kompyuterlardan chiqish, kirish havolasi chatga
+    if (a('data-logout')) return confirmBox('Shu brauzerda paneldan chiqilsinmi?', function () { logout(false); });
+    if (a('data-logoutall')) return confirmBox('Hamma kompyuterlarda paneldan chiqilsinmi?', function () { logout(true); });
+    if (a('data-weblink')) return submit([['weblink']]);
     // 👁 Faollik: filtr, odam kartochkasi; mijoz sifatida ko'rish
     if (a('data-actf')) { ui.actF = a('data-actf'); document.querySelectorAll('[data-actf]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-actf') === ui.actF); }); return renderActivity('act-all', true); }
     if (a('data-actu')) { var au = a('data-actu'); return (D.users || []).some(function (x) { return String(x.id) === au; }) ? userSheet(au) : (D.guests || []).some(function (x) { return String(x.id) === au; }) ? guestSheet(au) : toast('Bu odam endi ro‘yxatda yo‘q'); }
@@ -1425,8 +1607,9 @@
   });
   document.addEventListener('input', function (e) {
     var id = e.target.id;
-    if (id === 'firmq' || id === 'peopleq') {
-      if (id === 'firmq') ui.firmQ = e.target.value; else ui.peopleQ = e.target.value;
+    if (id === 'tdelin') { var go1 = $('tdelgo'); if (go1) go1.disabled = e.target.value.trim() !== e.target.getAttribute('data-want'); return; }
+    if (id === 'firmq' || id === 'peopleq' || id === 'tnq') {
+      if (id === 'firmq') ui.firmQ = e.target.value; else if (id === 'tnq') ui.tnQ = e.target.value; else ui.peopleQ = e.target.value;
       var pos = e.target.selectionStart; render(); var el = $(id); if (el) { el.focus(); el.setSelectionRange(pos, pos); }
     }
     if (id === 'paydetails') {
@@ -1476,6 +1659,8 @@
   } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
     document.documentElement.classList.add('tg-dark');
   }
+  if (S.live && !inTg) { web = true; document.documentElement.classList.add('web'); }
+  if (wideMq) { var onWide = function () { if (D) render(); }; if (wideMq.addEventListener) wideMq.addEventListener('change', onWide); else if (wideMq.addListener) wideMq.addListener(onWide); }
   if (S.live) {
     document.documentElement.classList.add('live');
     $('refresh').addEventListener('click', function () { haptic(); refreshLive(false); });
@@ -1491,6 +1676,7 @@
     render(true);
     renderPending();
   }).catch(function (e) {
+    if (e && e.login) return needLogin();
     var why = { nodata: 'Panel ma’lumotsiz ochildi. Botda /start bosing va «👑 Admin panel» tugmasini tanlang.', noinit: 'Panelni bot ichidagi «👑 Admin panel» yoki «Admin» tugmasidan oching.', old: 'Telegram ilovangiz eski — iltimos, yangilang.', version: 'Panel yangilangan. Botda /start bosib, panelni qayta oching.' }[e && e.message] || (S.live ? e.message : 'Ma’lumotni o‘qib bo‘lmadi. Botda /start bosib, panelni qayta oching.');
     $('tabbar').style.display = 'none';
     $('view').innerHTML = '<div class="fatal"><div class="card">' + ic('lock') + '<p>' + esc(why) + '</p></div></div>';
