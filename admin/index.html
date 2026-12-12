@@ -448,7 +448,7 @@
   function money(n) { n = Math.round(Number(n) || 0); return (n < 0 ? '−' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function short(n) { n = Number(n) || 0; var a = Math.abs(n); if (a >= 1e9) return (n / 1e9).toFixed(1).replace('.0', '') + ' mlrd'; if (a >= 1e6) return (n / 1e6).toFixed(1).replace('.0', '') + ' mln'; if (a >= 1e3) return Math.round(n / 1e3) + ' ming'; return String(Math.round(n)); }
   function pad(x) { return (x < 10 ? '0' : '') + x; }
-  function dt(iso, withTime) { if (!iso) return '—'; var d = new Date(iso); if (isNaN(d)) return String(iso); var s = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); return withTime === false ? s : s + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function dt(iso, withTime) { if (!iso) return '—'; var d = new Date(iso); if (isNaN(d)) return esc(iso); var s = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); return withTime === false ? s : s + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
   function ago(iso) {
     if (!iso) return 'hech qachon';
     var s = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -733,7 +733,7 @@
       var max = Math.max.apply(null, active.map(function (f) { return Number(f.s) || 0; }).concat([1]));
       h += '<div class="card"><h2>' + ic('box') + 'Ombor qiymati<button class="more" data-tab="firms">Hammasi</button></h2><div class="bars">' +
         active.slice().sort(function (a, b) { return (b.s || 0) - (a.s || 0); }).slice(0, 6).map(function (f) {
-          return '<div class="b" data-firm="' + f.t + '"><span class="name">' + esc(f.n) + '</span><span class="val">' + money(f.s) + '</span><div class="track"><div class="fill" style="width:' + Math.max(2, Math.round(((Number(f.s) || 0) / max) * 100)) + '%"></div></div></div>';
+          return '<div class="b" data-firm="' + esc(f.t) + '"><span class="name">' + esc(f.n) + '</span><span class="val">' + money(f.s) + '</span><div class="track"><div class="fill" style="width:' + Math.max(2, Math.round(((Number(f.s) || 0) / max) * 100)) + '%"></div></div></div>';
         }).join('') + '</div></div>';
     }
 
@@ -782,7 +782,7 @@
     list.forEach(function (f) {
       var st = stateOf(f);
       var pend = queued('freeze:' + f.t);
-      h += '<button class="row" data-firm="' + f.t + '"><div class="sq ' + (f.fz ? 'c-gray' : 'c-blue') + '">' + initial(f.n) + '</div><div class="grow"><div class="t1">' + esc(f.n) + '</div>' +
+      h += '<button class="row" data-firm="' + esc(f.t) + '"><div class="sq ' + (f.fz ? 'c-gray' : 'c-blue') + '">' + initial(f.n) + '</div><div class="grow"><div class="t1">' + esc(f.n) + '</div>' +
         '<div class="t2">' + (f.tn ? '🏢 ' + esc(tnName(f.tn)) + ' · ' : '') + short(f.s) + ' so‘m · ' + (f.ls ? ago(f.ls) : 'yangilanmagan') + '</div></div>' +
         (pend ? '<span class="pill p-warn">o‘zgaradi</span>' : '<span class="pill p-' + (st[0] === 'bad' ? 'bad' : st[0]) + '">' + st[1] + '</span>') + ic('chev', 'chev') + '</button>';
     });
@@ -871,8 +871,8 @@
     h += '<div class="card"><h2>Kirish huquqi bor · ' + people.length + '</h2><div class="list">' + people.map(function (u) {
       return '<button class="row" data-user="' + esc(u.id) + '">' + ava(u.n, u.id) + '<div class="grow"><div class="t1">' + esc(userName(u)) + '</div><div class="t2">' + roleIcon(u.r) + ' ' + roleLabel(u.r) + '</div></div>' + ic('chev', 'chev') + '</button>';
     }).join('') + '</div></div>';
-    h += '<div class="btns"><button class="btn primary" data-sync="' + f.t + '">' + ic('refresh') + 'Hozir yangilash</button>' +
-      '<button class="btn' + (queued('freeze:' + tin) ? ' on' : '') + '" data-freeze="' + f.t + '" data-on="' + (fz ? 0 : 1) + '">' + ic(fz ? 'sun' : 'snow') + (fz ? 'Muzlatishdan chiqarish' : 'Muzlatish') + '</button></div>';
+    h += '<div class="btns"><button class="btn primary" data-sync="' + esc(f.t) + '">' + ic('refresh') + 'Hozir yangilash</button>' +
+      '<button class="btn' + (queued('freeze:' + tin) ? ' on' : '') + '" data-freeze="' + esc(f.t) + '" data-on="' + (fz ? 0 : 1) + '">' + ic(fz ? 'sun' : 'snow') + (fz ? 'Muzlatishdan chiqarish' : 'Muzlatish') + '</button></div>';
     h += '<p class="hint">Muzlatilgan tashkilot Didox’dan yangilanmaydi va kunlik xabarga kirmaydi; ma’lumoti saqlanadi. Hisob sozlamalari (QQS, hisob boshi, faoliyat turi) — botda: tashkilot → Sozlamalar.' +
       (S.live ? '' : ' Hujjatlar, minuslar va kassa — jonli rejimda («Admin» tugmasi).') + '</p>';
     return h;
@@ -1062,7 +1062,7 @@
       gl.forEach(function (g) {
         var fresh = Date.now() - new Date(g.fs).getTime() < 3 * 86400e3;
         h += '<button class="row" data-guest="' + esc(g.id) + '">' + ava(g.n, g.id) + '<div class="grow"><div class="t1">' + esc(g.n || 'Ismsiz') + '</div>' +
-          '<div class="t2">Birinchi marta ' + ago(g.fs) + ' · ' + g.h + ' marta</div></div>' + (fresh ? '<span class="pill p-blue">Yangi</span>' : '') + ic('chev', 'chev') + '</button>';
+          '<div class="t2">Birinchi marta ' + ago(g.fs) + ' · ' + esc(g.h) + ' marta</div></div>' + (fresh ? '<span class="pill p-blue">Yangi</span>' : '') + ic('chev', 'chev') + '</button>';
       });
       h += '</div></div>';
     }
@@ -1081,7 +1081,7 @@
     var ends = tnEnds(t), left = tnLeft(t);
     var why = t.lw && t.lw.length ? '🔐 ' + t.lw.map(function (x) { return x[1] + ' kun'; }).join(', ') + ' yangilanmayapti · ' : '';
     return '<button class="row" data-tenant="' + esc(t.id) + '"><div class="sq ' + (t.st === 'frozen' ? 'c-gray' : t.st === 'expired' ? 'c-orange' : 'c-green') + '">' + ic('building') + '</div><div class="grow"><div class="t1">' + esc(t.n || '#' + t.id) + ' <span style="color:var(--hint);font-weight:500">#' + esc(t.id) + '</span></div>' +
-      '<div class="t2">' + why + (t.mk ? t.mk + ' ' : '') + (t.f || []).length + ' firma · ' + (t.u || 0) + ' kishi' + (ends ? ' · ' + (t.st === 'expired' ? 'o‘chadi/muzlaydi ' : 'tugaydi ') + dt(ends, false) + (left != null && left <= 3 ? ' (' + Math.max(0, left) + ' kun)' : '') : '') + '</div></div>' + tnState(t) + ic('chev', 'chev') + '</button>';
+      '<div class="t2">' + why + (t.mk ? esc(t.mk) + ' ' : '') + (t.f || []).length + ' firma · ' + (t.u || 0) + ' kishi' + (ends ? ' · ' + (t.st === 'expired' ? 'o‘chadi/muzlaydi ' : 'tugaydi ') + dt(ends, false) + (left != null && left <= 3 ? ' (' + Math.max(0, left) + ' kun)' : '') : '') + '</div></div>' + tnState(t) + ic('chev', 'chev') + '</button>';
   }
   // 🖥 Keng ekranda alohida bo'lim
   function viewTenantsPage() {
@@ -1166,9 +1166,9 @@
       (t.te ? kv('Sinov tugashi', dt(t.te)) : '') + (t.pu ? kv('To‘langan muddat', dt(t.pu, false) + ' gacha') : '') +
       (t.st === 'expired' && t.da ? kv('Muzlatiladi', dt(t.da)) : '') + (t.fz ? kv('Muzlatilgan', dt(t.fz)) : '') +
       kv('Odamlar', (t.u || 0) + ' kishi') +
-      (t.lw ? kv('🔐 Yangilanmayapti', t.lw.map(function (x) { return '<code>' + esc(x[0]) + '</code> — ' + x[1] + ' kundan beri'; }).join(', ') + ' · Didox paroli qayta yozilishi kerak') : '') +
+      (t.lw ? kv('🔐 Yangilanmayapti', t.lw.map(function (x) { return '<code>' + esc(x[0]) + '</code> — ' + esc(x[1]) + ' kundan beri'; }).join(', ') + ' · Didox paroli qayta yozilishi kerak') : '') +
       kv('Didox · bugun', (t.dx || 0) + (t.dl != null ? ' / ' + money(t.dl) : ' · cheklovsiz')) +
-      (t.mk ? kv('Faollik', t.mk + ' ' + (t.sc || 0) + ' ball · faol kun ' + (t.ad || 0) + ' · bo‘lim ' + (t.ft || 0) + ' · fayl ' + (t.ex || 0) + (t.tc ? ' · tarif tanlagan' : '')) : '') + '</div>';
+      (t.mk ? kv('Faollik', esc(t.mk) + ' ' + (t.sc || 0) + ' ball · faol kun ' + (t.ad || 0) + ' · bo‘lim ' + (t.ft || 0) + ' · fayl ' + (t.ex || 0) + (t.tc ? ' · tarif tanlagan' : '')) : '') + '</div>';
     h += '<div class="card"><h2>💳 To‘lov qabul qilindi</h2><div class="btns" style="margin-top:0">' + TN_PLANS.map(function (p) {
       return '<button class="btn' + (t.pl === p[0] && t.st === 'paid' ? ' on' : '') + '" data-pay="' + esc(t.id) + '" data-plan="' + p[0] + '">' + esc(p[1]) + '</button>';
     }).join('') + '</div><p class="hint" style="margin:10px 0 0">Tarif 30 kunga yoqiladi; oldindan to‘lansa — qolgan kunlar ustiga. Muzlatilgan mijozning Didox paroli o‘chgan — qayta ulash kerak bo‘ladi.</p></div>';
@@ -1247,7 +1247,7 @@
     var g = (D.guests || []).find(function (x) { return String(x.id) === String(id); });
     if (!g) return;
     var h = sheetHead(g.n || 'Ismsiz', 'Qiziqqan · botni ochgan', null, null, ava(g.n, g.id));
-    h += '<div class="card">' + kv('Telegram ID', '<code>' + esc(g.id) + '</code>') + kv('Birinchi marta', dt(g.fs)) + kv('Oxirgi marta', dt(g.ls)) + kv('Botga kirishlar', g.h + ' marta') + '</div>';
+    h += '<div class="card">' + kv('Telegram ID', '<code>' + esc(g.id) + '</code>') + kv('Birinchi marta', dt(g.fs)) + kv('Oxirgi marta', dt(g.ls)) + kv('Botga kirishlar', esc(g.h) + ' marta') + '</div>';
     h += msgCard(g.id, g.n || 'Ismsiz', 'Masalan: Assalomu alaykum! Material Hisobot bo‘yicha savollaringiz bormi? O‘z firmangizni 5 kun bepul ulab ko‘ring — /start');
     h += '<p class="hint">Botga kiritish uchun: Odamlar → Yangi odam taklif qilish. Bot havolani sizga yuboradi — uni shu odamga jo‘nating.</p>';
     openSheet(h);
@@ -1271,10 +1271,10 @@
   function firmChecks(selected, all) {
     return '<label class="sw"><span class="grow"><b>Hamma tashkilot</b><small>Keyin qo‘shiladiganlari ham</small></span><span class="switch"><input type="checkbox" id="fsall"' + (all ? ' checked' : '') + '><i></i></span></label>' +
       '<div id="fslist"' + (all ? ' hidden' : '') + '>' + (D.firms || []).map(function (f) {
-        return '<label class="sw"><span class="grow">' + esc(f.n || f.t) + '</span><span class="switch"><input type="checkbox" data-fs="' + f.t + '"' + (selected.indexOf(f.t) >= 0 ? ' checked' : '') + '><i></i></span></label>';
+        return '<label class="sw"><span class="grow">' + esc(f.n || f.t) + '</span><span class="switch"><input type="checkbox" data-fs="' + esc(f.t) + '"' + (selected.indexOf(f.t) >= 0 ? ' checked' : '') + '><i></i></span></label>';
       }).join('') + '</div>';
   }
-  function firmSelect(id, value) { return '<select id="' + id + '">' + (D.firms || []).map(function (f) { return '<option value="' + f.t + '"' + (f.t === value ? ' selected' : '') + '>' + esc(f.n || f.t) + '</option>'; }).join('') + '</select>'; }
+  function firmSelect(id, value) { return '<select id="' + id + '">' + (D.firms || []).map(function (f) { return '<option value="' + esc(f.t) + '"' + (f.t === value ? ' selected' : '') + '>' + esc(f.n || f.t) + '</option>'; }).join('') + '</select>'; }
   function readFirmChecks() {
     if ($('fsall') && $('fsall').checked) return null;
     return Array.prototype.slice.call(document.querySelectorAll('[data-fs]')).filter(function (x) { return x.checked; }).map(function (x) { return x.getAttribute('data-fs'); });
@@ -1320,7 +1320,7 @@
     h += '</div>';
     h += '<div class="sec-title">' + ic('link') + 'Integratsiyalar</div><div class="card">';
     h += kv('Didox partner tokeni', sys.tok ? '<span class="pill p-ok">Ulangan</span>' : '<span class="pill p-bad">Yo‘q</span>');
-    h += kv('Google', sys.g ? '<span class="pill p-ok">Ulangan' + (sys.gv ? ' · v' + sys.gv : '') + '</span>' : '<span class="pill p-gray">Ulanmagan</span>');
+    h += kv('Google', sys.g ? '<span class="pill p-ok">Ulangan' + (sys.gv ? ' · v' + esc(sys.gv) : '') + '</span>' : '<span class="pill p-gray">Ulanmagan</span>');
     if (sys.gs) h += kv('Google jadval', '<a href="#" data-open="' + esc(sys.gs) + '">Ochish ›</a>');
     if (sys.gf) h += kv('Google Drive papka', '<a href="#" data-open="' + esc(sys.gf) + '">Ochish ›</a>');
     if (sys.dir) h += kv('Hujjatlar papkasi', '<span style="font-size:12.5px;font-weight:500">' + esc(sys.dir) + '</span>');
